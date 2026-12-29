@@ -59,7 +59,7 @@ The main functions of _miRNAmeConverter_
 
 Translating miRNA names to different versions is especially useful when
 combining miRBase with other tools. Target databases such as
-[miRTarBase](https://mirtarbase.cuhk.edu.cn/), for example, are built on a
+[miRTarBase](https://awi.cuhk.edu.cn/miRTarBase/), for example, are built on a
 specific miRBase release and expect its names. _miRNAmeConverter_ handles
 large sets of miRNA names and can therefore easily be used in workflows.
 

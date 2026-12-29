@@ -82,7 +82,7 @@ The main functions
 
 The core function, translating miRNA names to different versions, is especially 
 useful when dealing with miRNA tools other than miRBase. Target databases such
-as [miRTarBase](https://mirtarbase.cuhk.edu.cn/), for example, are built on a
+as [miRTarBase](https://awi.cuhk.edu.cn/miRTarBase/), for example, are built on a
 specific miRBase release and expect its names.
 The miRNAmeConverter can manage large sets of miRNA names and hence can be 
 easily implemented into workflows.
