@@ -4,10 +4,10 @@ Build:
 <tbody>
 <tr>
 <td>
-<span class="do_not_rebase"><a href="#archives"><img border="0" src="https://bioconductor.org/shields/availability/3.6/miRNAmeConverter.svg" title="Whether the package is available on all platforms; click for details."></a></span>
+<span class="do_not_rebase"><a href="#archives"><img border="0" src="https://bioconductor.org/shields/availability/release/miRNAmeConverter.svg" title="Whether the package is available on all platforms; click for details."></a></span>
 </td>
 <td>
-<a href="http://bioconductor.org/packages/stats/bioc/miRNAmeConverter/"><img border="0" src="https://bioconductor.org/shields/downloads/miRNAmeConverter.svg" title="Percentile (top 5/20/50% or 'available') of 'download score'. Comparison is done across all package categories (software, annotation, experiment). The 'download score' is the average number of distinct IPs that 'hit' the package each month for the last 12 months (not counting the current month)."></a>
+<a href="http://bioconductor.org/packages/stats/bioc/miRNAmeConverter/"><img border="0" src="https://bioconductor.org/shields/downloads/release/miRNAmeConverter.svg" title="Percentile (top 5/20/50% or 'available') of 'download score'. Comparison is done across all package categories (software, annotation, experiment). The 'download score' is the average number of distinct IPs that 'hit' the package each month for the last 12 months (not counting the current month)."></a>
 </td>
 <td>
 <a href="https://support.bioconductor.org/t/mirnameconverter/"><img border="0" src="https://bioconductor.org/shields/posts/miRNAmeConverter.svg" title="Support site activity, last 6 months: tagged questions/avg. answers per question/avg. comments per question/accepted answers, or 0 if no tagged posts."></a>
@@ -21,7 +21,7 @@ Build:
 Release: <a href="http://bioconductor.org/checkResults/release/bioc-LATEST/miRNAmeConverter/"><img border="0" src="https://bioconductor.org/shields/build/release/bioc/miRNAmeConverter.svg" title="build results; click for full report"></a>
 </td>
 <td colspan="2">
-Devel: <a href="http://bioconductor.org/checkResults/release/bioc-LATEST/miRNAmeConverter/"><img border="0" src="https://bioconductor.org/shields/build/devel/bioc/miRNAmeConverter.svg" title="build results; click for full report"></a>
+Devel: <a href="http://bioconductor.org/checkResults/devel/bioc-LATEST/miRNAmeConverter/"><img border="0" src="https://bioconductor.org/shields/build/devel/bioc/miRNAmeConverter.svg" title="build results; click for full report"></a>
 </td>
 </tr>
 </tbody>
@@ -50,7 +50,10 @@ In addition we have developed a web interface that enables one to use the
 * [The MiRNANameConverter class](#the-mirnameconverter-class)
 * [Use Cases](#use-cases)
    - [Check for valid miRNA name](#check-for-valid-mirna-name)
-   - [Translate miRNA names and their sequence](#translate-miRNA-names-and-their-sequence)
+   - [Translate miRNA names and their sequence](#translate-mirna-names-and-their-sequence)
+   - [Precursors and mature miRNAs](#precursors-and-mature-mirnas)
+   - [Links to external databases](#links-to-external-databases)
+   - [Annotate a list of miRNAs](#annotate-a-list-of-mirnas)
    - [Retrieve all miRNAs from different miRBase versions](#retrieve-all-mirnas-from-different-mirbase-versions)
    - [Assess most likely miRBase version](#assess-most-likely-mirbase-version)
 * [Additional Information](#additional-information)
@@ -84,7 +87,7 @@ specific miRBase release and expect its names.
 The miRNAmeConverter can manage large sets of miRNA names and hence can be 
 easily implemented into workflows.
 
-The data set included in the package (_miRNAs_) is a collection of human miRNA 
+The data set included in the package (`example.miRNAs`) is a collection of human miRNA 
 names. It consists of valid miRNA names (some duplicates), incorrect names and 
 features used as controls in experiments, such as the RNU44 as a house keeping 
 gene for HT-qPCR assay plates from Applied Biosystems.  
@@ -287,7 +290,7 @@ mmu-miR-302b*                                                            OK
 mmu-miR-872                                                              OK
 ```
 
-#### Attribute `sequences`
+#### Attribute `sequence`
 
 Sometimes it can be useful to confirm the sequence of miRNAs for selected
 miRBase versions. In such a case all we have to do is checking out the
@@ -431,7 +434,7 @@ accepted too.
 
 In cases where one has a dataframe with expression values and miRNA names from 
 a particular miRBase version it can be easier to just 'join' a second dataframe 
-with valid miRNA names, such as from v17 to v22.
+with valid miRNA names, such as v17.
 
 ```r
 mirs = data.frame(
@@ -451,7 +454,7 @@ In the case where miRNAs are assigned to multiple accessions, records will be ne
 Sometimes it is useful to know the miRBase version that a given set of miRNA 
 names is from. In this case one can use the `assessVersion` function to receive 
 the most likely miRBase version. The following example makes use of the 
-provided `example-miRNAs`-dataset.
+provided `example.miRNAs` dataset.
 
 
 ```r
@@ -489,6 +492,8 @@ assessVersion(nc, example.miRNAs)     # Assess most likely miRBase version
 ## 20    20.0        93
 ## 21    21.0        92
 ## 22    22.0        86
+## 23    23.1        25
+## 24    23.0        25
 ```
 The console output shows that from the 384 input names 
 there were 355 unique values. Five of these 
@@ -524,8 +529,3 @@ the `utils::write.table` function.
 The data used in the _miRNAmeConverter_ package is obtained from the 
 <a href="https://github.com/StefanHaunsberger/mirbaseversions.db" target="_blank">`miRBaseVersions.db`</a>
 annotation package.
-
-## References {-}
-
-
-
